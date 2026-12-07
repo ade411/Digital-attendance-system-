@@ -78,16 +78,14 @@ button {
 
 <h2>Teacher Login</h2>
 
-<form>
+<form id="loginForm">
 
 <label>Email Address</label><br>
 
-<input type="email" placeholder="Enter your email"><br><br>
+<input type="email" id="email" placeholder="Enter your email" required>
 
-<label>Password</label><br>
-
-<input type="password" placeholder="Enter your password"><br><br>
-
+<label>Password</label><br
+<input type="password" id="password" placeholder="Enter your password" required>
 <button type="submit">Login</button>
 
 </form>
@@ -95,6 +93,32 @@ button {
 </div> 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase.js"></script>
+  
+<script>
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+  const email = document.getElementById("email").value;
+
+const password = document.getElementById("password").value;
+  const { data, error } = await supabase.auth.signInWithPassword({
+
+  email: email,
+
+  password: password
+
+});
+  if (error) {
+
+  alert("Login failed: " + error.message);
+
+  return;
+
+}
+    alert("Login successful! Welcome, teacher.");
+  });
+
+</script>
 </body>
+  </html>
 
 </html>
